@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.abdulrhman.hisn">
+    <!-- INTERNET: only to forward allowed DNS queries from the VPN service.
+         Hisn has no servers, accounts, ads or analytics. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <application
+        android:label="حصن"
+        android:icon="@drawable/ic_shield"
+        android:supportsRtl="true"
+        android:allowBackup="false"
+        android:theme="@style/Theme.Hisn">
+        <!-- MainActivity itself has no LAUNCHER filter: the launcher entry
+             is the alias below, so quiet mode can hide the home-screen
+             icon by disabling the alias. The app remains visible in
+             Settings > Apps as حصن, and MainActivity stays openable
+             from the persistent notification. No disguise. -->
+        <activity android:name=".MainActivity" android:exported="true"
+            android:label="حصن">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity-alias android:name=".LauncherAlias"
+            android:targetActivity=".MainActivity"
+            android:enabled="true" android:exported="true"
+            android:label="حصن" android:icon="@drawable/ic_shield">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <service android:name=".HisnVpnService"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="specialUse"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.net.VpnService"/>
+            </intent-filter>
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Local DNS filtering VPN for self-commitment content blocking"/>
+        </service>
+        <receiver android:name=".AdminReceiver"
+            android:label="حصن"
+            android:description="@string/admin_desc"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data android:name="android.app.device_admin"
+                android:resource="@xml/device_admin"/>
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

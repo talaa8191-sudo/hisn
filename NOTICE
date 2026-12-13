@@ -1,0 +1,5 @@
+Hisn blocklist attribution:
+- Adult domain list derived from StevenBlack/hosts (porn extension),
+  https://github.com/StevenBlack/hosts — MIT License,
+  Copyright (c) Steven Black. Full MIT text in LICENSE.
+- Additional known DNS-over-HTTPS provider hostnames added by Hisn.

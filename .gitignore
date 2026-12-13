@@ -1,0 +1,9 @@
+build/
+*.keystore
+*.jks
+local.properties
+*.apk
+*.AppImage
+*.wav
+*.voicepack
+.env
